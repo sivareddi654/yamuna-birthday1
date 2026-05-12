@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Memories ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#120018,#3d005c,#ff0080);
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+text-shadow:0 0 20px #ff66cc;
+}
+
+.slider{
+width:320px;
+height:450px;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 0 40px rgba(255,255,255,.3);
+border:4px solid rgba(255,255,255,.2);
+background:#fff;
+animation:zoom 4s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.03);}
+}
+
+.slider img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1s;
+}
+
+.caption{
+margin-top:20px;
+font-size:18px;
+color:#ffe6f7;
+padding:0 20px;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4dd2,#ff0080);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,128,.5);
+}
+
+.heart{
+position:absolute;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>📸 Beautiful Memories ❤️</h1>
+
+<div class="slider">
+<img id="slide" src="img1.jpg.jpeg">
+</div>
+
+<div class="caption" id="caption">
+Every memory with you feels special 🥹❤️
+</div>
+
+<button onclick="nextPage()">
+Read Something Special 💌
+</button>
+
+<script>
+
+const images = [
+"img1.jpg.jpeg",
+"img2.jpg.jpeg",
+"img3.jpg.jpeg",
+"img4.jpg.jpeg",
+"img5.jpg.jpeg",
+"img6.jpg.jpeg",
+"img7.jpg.jpeg",
+"img8.jpg.jpeg",
+"img9.jpg.jpeg",
+"img10.jpg.jpeg"
+];
+
+const captions = [
+"Your smile = my favorite thing ❤️",
+"Memories become beautiful because of you ✨",
+"Some moments stay forever 🥹",
+"You are truly special 💖",
+"Happiness looks good on you 😍",
+"Beautiful memories never fade ❤️",
+"Your smile feels peaceful 🌸",
+"Life feels better with memories 💫",
+"Every picture tells a story 💌",
+"Forever unforgettable ❤️"
+];
+
+let index = 0;
+
+setInterval(()=>{
+
+index++;
+
+if(index >= images.length){
+index = 0;
+}
+
+document.getElementById("slide").src = images[index];
+document.getElementById("caption").innerHTML = captions[index];
+
+},3000);
+
+function nextPage(){
+window.location.href="letter.html";
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*25+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},300);
+
+</script>
+
+</body>
+</html>

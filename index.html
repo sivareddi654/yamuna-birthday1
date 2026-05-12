@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yamuna ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#090909,#1f0036,#44006b);
+position:relative;
+text-align:center;
+}
+
+.container{
+z-index:2;
+padding:20px;
+}
+
+h1{
+font-size:20px;
+color:#ddd;
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.typing{
+font-size:34px;
+font-weight:bold;
+color:white;
+min-height:120px;
+text-shadow:0 0 20px #ff4dd2;
+}
+
+#countdown{
+margin-top:20px;
+font-size:22px;
+color:#ffd6f4;
+}
+
+button{
+margin-top:30px;
+padding:16px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff0080,#ff4dd2);
+color:white;
+box-shadow:0 0 25px rgba(255,0,128,.5);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;}
+50%{opacity:1;}
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✨ A SPECIAL SURPRISE ❤️</h1>
+
+<div class="typing" id="typing"></div>
+
+<h2 id="countdown">
+Loading Surprise...
+</h2>
+
+<button onclick="nextPage()">
+Open Yamuna ❤️
+</button>
+
+</div>
+
+<script>
+
+const text =
+"Hey Yamuna... ❤️\nThis is not just a website...\nIt's something made specially for you ✨";
+
+let i = 0;
+
+function typeText(){
+
+if(i < text.length){
+
+document.getElementById("typing")
+.innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeText,50);
+}
+}
+
+typeText();
+
+let count = 3;
+
+let timer = setInterval(()=>{
+
+document.getElementById("countdown")
+.innerHTML = "Surprise starts in " + count + " ❤️";
+
+count--;
+
+if(count < 0){
+
+clearInterval(timer);
+
+document.getElementById("countdown")
+.innerHTML = "Ready Yamuna? ✨";
+}
+
+},1000);
+
+function nextPage(){
+window.location.href="birthday.html";
+}
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+star.classList.add("star");
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+</script>
+
+</body>
+</html>

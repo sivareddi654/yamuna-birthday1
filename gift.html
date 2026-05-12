@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift Spin 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#14001f,#3b0058,#ff0080);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+text-shadow:0 0 20px #ff66cc;
+}
+
+#wheel{
+width:260px;
+height:260px;
+border-radius:50%;
+border:10px solid white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+font-weight:bold;
+background:rgba(255,255,255,.12);
+box-shadow:0 0 30px rgba(255,255,255,.3);
+transition:transform 4s ease-out;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4dd2,#ff0080);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,128,.5);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#result{
+margin-top:30px;
+font-size:22px;
+line-height:1.8;
+color:#ffe6f7;
+padding:0 20px;
+}
+
+.heart{
+position:absolute;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Spin Your Birthday Gift ❤️</h1>
+
+<div id="wheel">🎡</div>
+
+<button onclick="spinWheel()">
+Spin Now 🎁
+</button>
+
+<div id="result"></div>
+
+<script>
+
+const gifts = [
+"📱 iPhone",
+"📱 iPhone",
+"📱 iPhone",
+"🍫 Chocolate",
+"🧸 Teddy",
+"💌 Hug From Teja ❤️",
+"🌹 Surprise Date 😆",
+"👗 Cute Dress",
+"💖 Unlimited Caring",
+"😘 One Sweet Smile"
+];
+
+function spinWheel(){
+
+let wheel = document.getElementById("wheel");
+
+wheel.style.transform =
+"rotate(" + (Math.random()*3600 + 2000) + "deg)";
+
+document.getElementById("result").innerHTML =
+"Spinning... 🎡❤️";
+
+setTimeout(()=>{
+
+let randomGift =
+gifts[Math.floor(Math.random()*gifts.length)];
+
+if(randomGift === "📱 iPhone"){
+
+document.getElementById("result").innerHTML = `
+🥳 OMGG!! You got an <b>iPhone 📱</b><br><br>
+
+<button onclick="buyPhone()">
+Click Me 😆❤️
+</button>
+`;
+
+}
+
+else if(randomGift === "🍫 Chocolate"){
+
+document.getElementById("result").innerHTML = `
+🍫 You won Chocolate 😍<br><br>
+
+<button onclick="buyChocolate()">
+Buy Chocolate 🍫
+</button>
+`;
+
+}
+
+else if(randomGift === "💌 Hug From Teja ❤️"){
+
+document.getElementById("result").innerHTML =
+"🥹❤️ You won a BIG HUG from Teja 🤗💖";
+
+}
+
+else if(randomGift === "🌹 Surprise Date 😆"){
+
+document.getElementById("result").innerHTML =
+"😆🌹 Surprise Date unlocked ❤️";
+
+}
+
+else{
+
+document.getElementById("result").innerHTML =
+"🎉 You got: <b>" + randomGift + "</b> ❤️";
+
+}
+
+},4000);
+}
+
+function buyPhone(){
+window.open(
+"https://www.flipkart.com/search?q=iphone",
+"_blank"
+);
+}
+
+function buyChocolate(){
+alert("Chocolate konuko 😂❤️");
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*30+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},300);
+
+</script>
+
+</body>
+</html>

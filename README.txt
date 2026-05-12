@@ -1,0 +1,1 @@
+Add your images as img1.jpg to img10.jpg in same folder and open index.html

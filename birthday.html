@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Yamuna ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1a001f,#4b006e,#ff0080);
+text-align:center;
+position:relative;
+color:white;
+}
+
+.container{
+z-index:2;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:52px;
+font-weight:700;
+text-shadow:
+0 0 10px #fff,
+0 0 30px #ff4dd2,
+0 0 50px #ff0080;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+p{
+margin-top:20px;
+font-size:21px;
+line-height:1.8;
+color:#ffe6f7;
+}
+
+button{
+margin-top:30px;
+padding:16px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff4dd2,#ff0080);
+color:white;
+box-shadow:0 0 25px rgba(255,0,128,.6);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday Yamuna ❤️</h1>
+
+<p>
+Today is very special... because it's the birthday of a very special person 🥹💖 <br>
+May your life be filled with happiness, smiles, peace and beautiful moments ✨
+</p>
+
+<button onclick="nextPage()">
+See Beautiful Memories 📸
+</button>
+
+</div>
+
+<audio autoplay loop>
+<source src="atlasaudio-piano-romantic-510293.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function nextPage(){
+window.location.href="gallery.html";
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},250);
+
+</script>
+
+</body>
+</html>

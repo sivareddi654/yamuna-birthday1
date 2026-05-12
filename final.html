@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#090909,#330033,#ff0080);
+text-align:center;
+color:white;
+position:relative;
+}
+
+.container{
+z-index:2;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:52px;
+text-shadow:
+0 0 10px #fff,
+0 0 25px #ff66cc,
+0 0 40px #ff0080;
+animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+.big-heart{
+font-size:90px;
+animation:beat 1s infinite;
+margin-top:20px;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.message{
+margin-top:20px;
+font-size:22px;
+line-height:1.8;
+color:#ffe6f7;
+}
+
+.footer{
+margin-top:30px;
+font-size:24px;
+font-weight:bold;
+}
+
+button{
+margin-top:30px;
+padding:16px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4dd2,#ff0080);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,128,.5);
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Yamuna ❤️</h1>
+
+<div class="big-heart">💖</div>
+
+<div class="message">
+No matter what happens in life... 🥹❤️ <br>
+You'll always be someone special to me ✨ <br><br>
+
+I just want to see you smile and stay happy always 💖🌸 <br><br>
+
+🎂 <b>Happy Birthday Yamuna ❤️</b>
+</div>
+
+<div class="footer">
+Forever Special ❤️
+</div>
+
+<button onclick="window.location.href='gift.html'">
+Birthday Gift 🎁
+</button>
+
+</div>
+
+<script>
+
+function restart(){
+window.location.href="index.html";
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*35+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},200);
+
+</script>
+
+</body>
+</html>

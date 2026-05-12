@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Letter ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#120018,#330033,#ff0080);
+padding:20px;
+overflow:hidden;
+color:white;
+}
+
+.card{
+max-width:800px;
+background:rgba(255,255,255,.12);
+padding:35px;
+border-radius:30px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(255,255,255,.2);
+text-align:center;
+z-index:2;
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+text-shadow:0 0 20px #ff66cc;
+}
+
+.message{
+font-size:20px;
+line-height:2;
+color:#ffe6f7;
+white-space:pre-line;
+min-height:300px;
+}
+
+button{
+margin-top:30px;
+padding:16px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4dd2,#ff0080);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,128,.5);
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💌 A Special Letter For Yamuna ❤️</h1>
+
+<div class="message" id="typing"></div>
+
+<button onclick="nextPage()">
+Final Surprise 🌹
+</button>
+
+</div>
+
+<script>
+
+const text = `
+Yamuna ❤️
+
+Nuvvu naa life lo chala special person 🥹💖
+
+Konni misunderstandings vachayi…
+Konni mistakes ayyayi 😔
+
+Kani okati matram nijam…
+Naa caring, naa feelings eppudu fake kaadu ❤️
+
+Nee smile chusthe naaku peace anipistundi ✨
+
+Nuvvu happy ga unte chalu ani anipistundi 🌸
+
+If I ever hurt you…
+I'm really sorry 😔💌
+
+Ee birthday nee life lo happiness,
+smiles, peace anni ravali 🎂💖
+
+No matter what happens…
+You'll always be someone special to me 🥹❤️
+`;
+
+let i = 0;
+
+function typeText(){
+
+if(i < text.length){
+
+document.getElementById("typing")
+.innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeText,40);
+}
+}
+
+typeText();
+
+function nextPage(){
+window.location.href="final.html";
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*30+20+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},250);
+
+</script>
+
+</body>
+</html>
